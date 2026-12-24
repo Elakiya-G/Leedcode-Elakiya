@@ -1,0 +1,35 @@
+// Last updated: 12/24/2026, 9:59:12 AM
+import java.util.*;
+
+class Solution {
+    public int[][] merge(int[][] intervals) {
+
+        // Sort based on starting value
+        Arrays.sort(intervals, (a, b) -> a[0] - b[0]);
+
+        ArrayList<int[]> list = new ArrayList<>();
+
+        int start = intervals[0][0];
+        int end = intervals[0][1];
+
+        for (int i = 1; i < intervals.length; i++) {
+
+            // Overlapping intervals
+            if (intervals[i][0] <= end) {
+                end = Math.max(end, intervals[i][1]);
+            } 
+            else {
+                // No overlap, store previous interval
+                list.add(new int[]{start, end});
+
+                start = intervals[i][0];
+                end = intervals[i][1];
+            }
+        }
+
+        // Add last interval
+        list.add(new int[]{start, end});
+
+        return list.toArray(new int[list.size()][]);
+    }
+}
